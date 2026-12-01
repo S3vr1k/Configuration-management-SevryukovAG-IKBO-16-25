@@ -1,0 +1,24 @@
+start: declaration* value
+
+declaration: value "->" NAME
+reference: ".(" NAME ")."
+
+value: number | string | table | reference
+number: NUMBER
+string: STRING
+
+table: "table" "(" "[" (pair ("," pair)*)? "]" ")"
+pair: NAME "=" value
+
+
+NAME: /[_a-z]+/
+NUMBER: /[+-]?\d+/
+STRING: /@"[^"\r\n]*"/
+
+LINE_COMMENT: /;[^\r\n]*/
+BLOCK_COMMENT: /<#[\s\S]*?#>/
+
+%import common.WS
+%ignore WS
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT
