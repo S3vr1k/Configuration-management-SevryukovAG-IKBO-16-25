@@ -42,7 +42,8 @@ def test_invalid_syntax(text):
 
 
 def test_constants_are_local_to_config():
-    assert parse_config("16 -> limit .(limit).") == 16
+    expected_limit = 16
+    assert parse_config(f"{expected_limit} -> limit .(limit).") == expected_limit
 
     with pytest.raises(ConfigError, match="Неизвестная константа 'limit'"):
         parse_config("table([value = .(limit).])")
