@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from .instruction import COMMANDS, OPERAND_BITS, Instruction
+from .machine_code import INSTRUCTION_BYTES, encode_program
 
 
 def parse_number(text):
@@ -71,21 +72,25 @@ def parse_program(source):
 
 
 def main():
-    """Прочитать исходный файл и показать поля в тестовом режиме."""
+    """Записать машинный код и вывести размер файла."""
     parser = argparse.ArgumentParser(description="Ассемблер УВМ, вариант 21")
     parser.add_argument("source", type=Path, help="исходный файл .asm")
     parser.add_argument("output", type=Path, help="выходной двоичный файл")
-    parser.add_argument("--test", action="store_true", help="показать поля")
+    parser.add_argument("--test", action="store_true", help="показать байты")
     args = parser.parse_args()
 
     try:
         instructions = parse_program(args.source.read_text(encoding="utf-8"))
+        machine_code = encode_program(instructions)
+        size = args.output.write_bytes(machine_code)
     except (OSError, ValueError) as error:
         parser.exit(1, f"Ошибка: {error}\n")
 
+    print(f"Размер двоичного файла: {size} байт")
     if args.test:
-        for opcode, b, c in instructions:
-            print(f"A={opcode}, B={b}, C={c}")
+        for offset in range(0, size, INSTRUCTION_BYTES):
+            chunk = machine_code[offset:offset + INSTRUCTION_BYTES]
+            print(", ".join(f"0x{byte:02X}" for byte in chunk))
 
 
 if __name__ == "__main__":
