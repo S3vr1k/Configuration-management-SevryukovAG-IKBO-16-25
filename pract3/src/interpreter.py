@@ -6,6 +6,8 @@ from xml.etree import ElementTree as ET
 
 from .instruction import (
     ADDRESS_BITS,
+    BITWISE_NOT,
+    CONSTANT_BITS,
     LOAD_CONSTANT,
     LOAD_MEMORY,
     REGISTER_BITS,
@@ -16,6 +18,7 @@ from .machine_code import INSTRUCTION_BYTES, decode_instruction
 
 REGISTER_COUNT = 1 << REGISTER_BITS
 MEMORY_SIZE = 1 << ADDRESS_BITS
+DATA_MASK = (1 << CONSTANT_BITS) - 1
 
 
 def execute(instruction, registers, memory):
@@ -27,8 +30,10 @@ def execute(instruction, registers, memory):
         registers[b] = memory[c]
     elif opcode == STORE_MEMORY:
         memory[b] = registers[c]
+    elif opcode == BITWISE_NOT:
+        memory[c] = (~registers[b]) & DATA_MASK
     else:
-        raise ValueError(f"операция {opcode} пока не реализована")
+        raise ValueError(f"неизвестный код операции {opcode}")
 
 
 def run_program(machine_code):

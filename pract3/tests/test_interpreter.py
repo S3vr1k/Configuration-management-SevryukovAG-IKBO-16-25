@@ -78,3 +78,7 @@ class InterpreterTests(unittest.TestCase):
             with self.subTest(start=start, end=end):
                 with self.assertRaises(ValueError):
                     validate_range(start, end)
+
+    def test_bitwise_not_and_double_inversion(self):
+        memory = run_program(assemble_example("bitwise_not.asm"))
+        self.assertEqual(memory[30:34], [16378, 16383, 0, 5])
