@@ -7,6 +7,9 @@ from .instruction import COMMANDS, OPERAND_BITS, Instruction
 from .machine_code import INSTRUCTION_BYTES, encode_program
 
 
+OPERAND_COUNT = 2
+
+
 def parse_number(text):
     """Прочитать десятичное число или шестнадцатеричное с префиксом 0x."""
     base = 16 if text.lower().startswith("0x") else 10
@@ -43,7 +46,7 @@ def parse_instruction(line):
         raise ValueError(f"неизвестная команда {name!r}")
 
     operands = arguments[0].split(",") if arguments else []
-    if len(operands) != 2:
+    if len(operands) != OPERAND_COUNT:
         raise ValueError("ожидалось два операнда через запятую")
 
     destination, source = (operand.strip() for operand in operands)

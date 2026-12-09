@@ -3,7 +3,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from xml.etree import ElementTree as ET
+from xml.etree import ElementTree as etree
 
 from src.interpreter import run_program, write_dump
 from test_interpreter import assemble_example
@@ -40,7 +40,7 @@ class VectorTests(unittest.TestCase):
                 with tempfile.TemporaryDirectory() as directory:
                     dump = Path(directory) / "vector.xml"
                     write_dump(memory, RESULT_START, RESULT_END, dump)
-                    cells = ET.parse(dump).getroot().findall("cell")
+                    cells = etree.parse(dump).getroot().findall("cell")
 
                 addresses = [int(cell.attrib["address"]) for cell in cells]
                 self.assertEqual(

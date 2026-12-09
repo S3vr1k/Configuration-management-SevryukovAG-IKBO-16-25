@@ -2,7 +2,7 @@
 
 import argparse
 from pathlib import Path
-from xml.etree import ElementTree as ET
+from xml.etree import ElementTree as etree
 
 from .instruction import (
     ADDRESS_BITS,
@@ -59,12 +59,12 @@ def validate_range(start, end):
 def write_dump(memory, start, end, output):
     """Записать в XML все ячейки в заданном диапазоне."""
     validate_range(start, end)
-    root = ET.Element("memory", start=str(start), end=str(end))
+    root = etree.Element("memory", start=str(start), end=str(end))
     for address in range(start, end + 1):
-        cell = ET.SubElement(root, "cell", address=str(address))
+        cell = etree.SubElement(root, "cell", address=str(address))
         cell.text = str(memory[address])
-    tree = ET.ElementTree(root)
-    ET.indent(tree, space="  ")
+    tree = etree.ElementTree(root)
+    etree.indent(tree, space="  ")
     tree.write(output, encoding="utf-8", xml_declaration=True)
 
 

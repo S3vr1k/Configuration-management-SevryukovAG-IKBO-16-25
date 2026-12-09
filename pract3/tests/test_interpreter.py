@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from xml.etree import ElementTree as ET
+from xml.etree import ElementTree as etree
 
 from src.assembler import parse_program
 from src.instruction import Instruction
@@ -62,7 +62,7 @@ class InterpreterTests(unittest.TestCase):
                  str(dump), "--range", "20", "22"],
                 cwd=PROJECT, check=True, capture_output=True, text=True,
             )
-            root = ET.parse(dump).getroot()
+            root = etree.parse(dump).getroot()
 
         self.assertEqual(root.tag, "memory")
         self.assertEqual(root.attrib, {"start": "20", "end": "22"})
